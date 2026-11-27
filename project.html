@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080808" />
+    <title>Project — 王妍妍</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body class="project-page" data-page="project">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true">
+      <span class="cursor__ring"></span>
+      <span class="cursor__label">VIEW</span>
+    </div>
+
+    <div class="loader project-loader" id="loader" aria-hidden="true">
+      <div class="loader__center">
+        <span class="loader__orbit"></span>
+        <span class="loader__initials">YW</span>
+      </div>
+      <div class="loader__bottom">
+        <span>LOADING CASE STUDY</span>
+        <span id="loaderCount">00</span>
+      </div>
+      <div class="loader__line"><i id="loaderBar"></i></div>
+    </div>
+
+    <header class="project-topbar">
+      <a class="project-back" href="./index.html">
+        <span>←</span>
+        INDEX
+      </a>
+      <a class="project-wordmark" href="./index.html">WANG YANYAN</a>
+      <div class="project-counter"><span id="detailIndex">01</span> / 05</div>
+    </header>
+
+    <main id="projectMain" class="project-main"></main>
+  </body>
+</html>

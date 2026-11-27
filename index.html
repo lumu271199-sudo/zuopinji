@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="王妍妍的个人作品集，专注品牌识别、数字体验与艺术指导。"
+    />
+    <meta name="theme-color" content="#080808" />
+    <title>王妍妍 — 品牌与数字体验设计师</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body class="home-page" data-page="home">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true">
+      <span class="cursor__ring"></span>
+      <span class="cursor__label">OPEN</span>
+    </div>
+
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__center">
+        <span class="loader__orbit"></span>
+        <span class="loader__initials">YW</span>
+      </div>
+      <div class="loader__bottom">
+        <span>WANG YANYAN — PORTFOLIO</span>
+        <span id="loaderCount">00</span>
+      </div>
+      <div class="loader__line"><i id="loaderBar"></i></div>
+    </div>
+
+    <header class="topbar">
+      <a class="wordmark" href="./index.html" aria-label="王妍妍作品集首页">
+        <span>WANG YANYAN</span>
+        <small>王妍妍 / DESIGNER</small>
+      </a>
+      <div class="topbar__center">
+        <span class="live-dot"></span>
+        AVAILABLE FOR SELECT PROJECTS
+      </div>
+      <a
+        class="topbar__action"
+        id="profileOpen"
+        href="./about.html"
+      >
+        PROFILE <span>＋</span>
+      </a>
+    </header>
+
+    <main class="home-stage" id="homeStage">
+      <div class="stage-vignette" aria-hidden="true"></div>
+      <div class="stage-glow" aria-hidden="true"></div>
+      <div class="stage-floor" aria-hidden="true"></div>
+
+      <div
+        class="home-carousel"
+        id="homeCarousel"
+        tabindex="0"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="精选作品，共五件。使用左右方向键切换，回车查看。"
+      >
+        <div class="orbit-system" aria-hidden="true">
+          <i class="orbit orbit--one"></i>
+          <i class="orbit orbit--two"></i>
+          <i class="orbit orbit--three"></i>
+          <span class="orbit-glint"></span>
+        </div>
+        <div class="home-ring" id="projectRing"></div>
+      </div>
+
+      <p class="home-side-label home-side-label--left" aria-hidden="true">
+        BRAND / DIGITAL / ART DIRECTION
+      </p>
+      <p class="home-side-label home-side-label--right" aria-hidden="true">
+        SHANGHAI · CHINA · 2026
+      </p>
+
+      <div class="planet-gate" id="planetGate">
+        <button class="planet-gate__button" id="planetButton" aria-label="点击进入王妍妍的作品星球">
+          <span class="planet-halo" aria-hidden="true"></span>
+          <span class="planet" aria-hidden="true">
+            <i class="planet__land planet__land--one"></i>
+            <i class="planet__land planet__land--two"></i>
+            <i class="planet__land planet__land--three"></i>
+            <i class="planet__shine"></i>
+          </span>
+          <span class="planet-orbit" aria-hidden="true"><i></i></span>
+          <span class="planet-gate__label">
+            <b>CLICK TO ENTER</b>
+            <small>点击进入作品星球</small>
+          </span>
+        </button>
+      </div>
+    </main>
+
+    <footer class="home-footer">
+      <div class="project-readout" aria-live="polite">
+        <span class="project-readout__index" id="activeNumber">01</span>
+        <span class="project-readout__line"></span>
+        <span class="project-readout__name" id="activeName">Mellow Matter</span>
+        <span class="project-readout__type" id="activeType">Brand Identity</span>
+      </div>
+
+      <div class="keyboard-hint">
+        <span class="key">←</span>
+        <span class="key">→</span>
+        <span>MOVE / SELECT</span>
+        <span class="key key--enter">ENTER</span>
+        <span>VIEW</span>
+      </div>
+
+      <div class="home-controls">
+        <button id="prevProject" aria-label="上一件作品">←</button>
+        <span><b id="activeCount">01</b> / 05</span>
+        <button id="nextProject" aria-label="下一件作品">→</button>
+      </div>
+    </footer>
+
+    <div class="spark-layer" id="sparkLayer" aria-hidden="true"></div>
+  </body>
+</html>
