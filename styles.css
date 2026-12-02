@@ -431,11 +431,12 @@ svg {
   position: absolute;
   top: 0;
   left: 0;
-  width: clamp(330px, 34vw, 540px);
-  aspect-ratio: 1.32;
+  width: clamp(330px, 34vw, 560px);
+  height: 43.5svh;
+  max-height: 530px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 3px;
+  border-radius: 18px;
   background: #171717;
   box-shadow:
     0 38px 100px rgba(0, 0, 0, 0.58),
@@ -602,6 +603,22 @@ svg {
   align-items: end;
 }
 
+.featured-label {
+  width: fit-content;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.featured-label span {
+  margin-left: 5px;
+  color: var(--muted);
+}
+
+.featured-label:hover {
+  transform: scale(1.025);
+}
+
 .project-readout {
   display: flex;
   align-items: center;
@@ -660,6 +677,7 @@ svg {
 }
 
 .home-controls {
+  grid-column: 3;
   display: flex;
   justify-self: end;
   align-items: center;
@@ -667,6 +685,37 @@ svg {
   color: var(--muted);
   font-size: 7px;
   letter-spacing: 0.12em;
+}
+
+.footer-count {
+  font-size: 7px;
+  letter-spacing: 0.12em;
+}
+
+.home-controls a {
+  position: relative;
+  padding-bottom: 3px;
+  color: var(--white);
+  font-size: 8px;
+  letter-spacing: 0.13em;
+}
+
+.home-controls a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease);
+}
+
+.home-controls a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .home-controls b {
@@ -1350,24 +1399,6 @@ svg {
     opacity 1.2s var(--ease-out),
     transform 1.2s var(--ease-out),
     filter 1.2s var(--ease-out);
-}
-
-.home-page.planet-mode .home-carousel {
-  opacity: 0;
-  filter: blur(10px);
-  transform: scale(0.86);
-  pointer-events: none;
-}
-
-.home-page:not(.is-unlocked) .home-footer {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.home-page.is-unlocked .home-carousel {
-  opacity: 1;
-  filter: none;
-  transform: scale(1);
 }
 
 .planet-gate {
@@ -2624,8 +2655,9 @@ body.is-playful .project-main {
   }
 
   .work-card {
-    width: min(68vw, 330px);
-    aspect-ratio: 1.06;
+    width: min(70vw, 370px);
+    height: 34svh;
+    max-height: 310px;
   }
 
   .work-card__title {
@@ -2662,6 +2694,7 @@ body.is-playful .project-main {
   }
 
   .home-controls {
+    grid-column: 2;
     gap: 9px;
   }
 
