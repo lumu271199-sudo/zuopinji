@@ -5,95 +5,92 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="王妍妍的个人作品集，专注品牌识别、数字体验与艺术指导。"
+      content="王妍妍的个人作品集。品牌设计、空间识别、数字体验与艺术指导。"
     />
-    <meta name="theme-color" content="#080808" />
-    <title>王妍妍 — 品牌与数字体验设计师</title>
-    <link rel="stylesheet" href="./styles-ribbon.css" />
-    <script src="./app-ribbon.js" defer></script>
+    <meta name="theme-color" content="#050505" />
+    <title>王妍妍 — 作品集</title>
+    <link rel="stylesheet" href="./home-silk.css" />
+    <script src="./home-silk.js" defer></script>
   </head>
-  <body class="home-page intro-active" data-page="home">
-    <div class="grain" aria-hidden="true"></div>
+  <body class="silk-home">
+    <div class="film-grain" aria-hidden="true"></div>
     <div class="cursor" aria-hidden="true">
-      <span class="cursor__ring"></span>
-      <span class="cursor__label">OPEN</span>
+      <span class="cursor__dot"></span>
+      <span class="cursor__label">DRAG</span>
     </div>
 
-    <div class="loader" id="loader" aria-hidden="true">
-      <div class="loader__center">
-        <span class="loader__infinity">∞</span>
+    <div class="loading-screen" id="loadingScreen" aria-hidden="true">
+      <span class="loading-screen__mark">WANG YANYAN</span>
+      <div class="loading-screen__rule">
+        <span>SELECTED WORK / 2024—2026</span>
+        <span id="loadingNumber">00</span>
       </div>
-      <div class="loader__bottom">
-        <span>WANG YANYAN — PORTFOLIO</span>
-        <span id="loaderCount">00</span>
-      </div>
-      <div class="loader__line"><i id="loaderBar"></i></div>
+      <i class="loading-screen__progress" id="loadingProgress"></i>
     </div>
 
-    <header class="topbar">
-      <a class="wordmark" href="./index.html" aria-label="王妍妍作品集首页">
-        <span>WANG YANYAN</span>
-        <small>王妍妍 / DESIGNER</small>
-      </a>
-      <span aria-hidden="true"></span>
-      <a
-        class="topbar__action"
-        id="profileOpen"
-        href="./about.html"
-      >
-        PROFILE <span>＋</span>
-      </a>
+    <header class="site-head">
+      <div class="site-brand">
+        <a href="./index.html" class="site-logo" aria-label="王妍妍作品集首页">
+          王妍妍
+        </a>
+        <span>WANG YANYAN / DESIGNER</span>
+      </div>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#work" aria-current="page">INDEX</a>
+        <a href="#work">WORK</a>
+        <a href="./about.html">ABOUT</a>
+        <a href="mailto:hello@yanyanwang.design">CONTACT</a>
+      </nav>
+      <button class="pill-button" id="startProject" type="button">
+        START A PROJECT
+      </button>
     </header>
 
-    <main class="home-stage" id="homeStage">
-      <canvas class="ocean-canvas" id="oceanCanvas" aria-hidden="true"></canvas>
-      <div class="stage-vignette" aria-hidden="true"></div>
-      <div class="stage-glow" aria-hidden="true"></div>
-      <div class="stage-floor" aria-hidden="true"></div>
+    <main class="silk-gallery" id="work">
+      <div class="ambient ambient--warm" aria-hidden="true"></div>
+      <div class="ambient ambient--cool" aria-hidden="true"></div>
+      <div class="liquid-light" aria-hidden="true"></div>
+      <div class="silk-bed" aria-hidden="true">
+        <i class="silk-bed__fold silk-bed__fold--one"></i>
+        <i class="silk-bed__fold silk-bed__fold--two"></i>
+        <i class="silk-bed__glint"></i>
+      </div>
+      <canvas class="silk-canvas" id="silkCanvas" aria-hidden="true"></canvas>
 
-      <section
-        class="intro-veil"
-        id="introVeil"
-        aria-labelledby="introTitle"
-      >
-        <div class="intro-mosaic" id="introMosaic" aria-hidden="true"></div>
-        <article class="intro-card" id="introCard">
-          <span class="intro-card__meta">PORTFOLIO / 2022—2026</span>
-          <h1 id="introTitle">Yanyan<br /><em>Wang</em></h1>
-          <p>
-            品牌与数字体验设计师<br />
-            在理性与感性之间，寻找刚刚好的表达。
-          </p>
-          <div class="intro-card__bottom">
-            <button id="introEnter">
-              ENTER PORTFOLIO <span>↗</span>
-            </button>
-            <span>SCROLL OR CLICK</span>
-          </div>
-        </article>
-      </section>
+      <div class="gallery-intro">
+        <span>TACTILE IDENTITIES / DIGITAL EXPERIENCES</span>
+        <h1>Objects in <em>quiet motion.</em></h1>
+      </div>
 
       <div
-        class="home-carousel"
-        id="homeCarousel"
+        class="panel-track"
+        id="panelTrack"
         tabindex="0"
         role="region"
         aria-roledescription="carousel"
-        aria-label="精选作品，共五件。使用左右方向键切换，回车查看。"
-      >
-        <div class="home-ring" id="projectRing"></div>
+        aria-label="王妍妍精选作品，共五件。使用左右方向键切换，按回车查看作品"
+      ></div>
+
+      <div class="scroll-note" aria-hidden="true">
+        <span>DRAG / SCROLL</span>
+        <i></i>
       </div>
+
+      <footer class="gallery-footer">
+        <div class="gallery-index" aria-live="polite">
+          <span id="currentNumber">01</span>
+          <i></i>
+          <span>05</span>
+        </div>
+        <div class="gallery-progress">
+          <span id="activeName">Mellow Matter</span>
+          <i><b id="progressLine"></b></i>
+        </div>
+        <div class="gallery-actions">
+          <button id="prevPanel" type="button" aria-label="上一件作品">←</button>
+          <button id="nextPanel" type="button" aria-label="下一件作品">→</button>
+        </div>
+      </footer>
     </main>
-
-    <footer class="home-footer">
-      <a class="featured-label" href="#homeCarousel">FEATURED / INDEX <span>05</span></a>
-
-      <div class="home-controls">
-        <span id="activeCount" hidden>01</span>
-        <a href="mailto:hello@yanyanwang.design">CONTACT <span>↗</span></a>
-      </div>
-    </footer>
-
-    <div class="spark-layer" id="sparkLayer" aria-hidden="true"></div>
   </body>
 </html>
