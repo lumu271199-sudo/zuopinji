@@ -997,6 +997,106 @@ function createSparkBurst(x, y, color = "#f0ede7", amount = 22) {
   }
 }
 
+function initOceanScene(canvas) {
+  if (!canvas) return;
+  const context = canvas.getContext("2d");
+  if (!context) return;
+
+  let width = 0;
+  let height = 0;
+  let pixelRatio = 1;
+  let backdrop = null;
+  const bubbles = Array.from({ length: 46 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    radius: 0.8 + Math.random() * 2.8,
+    speed: 0.000018 + Math.random() * 0.000042,
+    drift: Math.random() * Math.PI * 2
+  }));
+
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    backdrop = context.createLinearGradient(0, 0, 0, height);
+    backdrop.addColorStop(0, "#061a22");
+    backdrop.addColorStop(0.38, "#04151d");
+    backdrop.addColorStop(0.72, "#031018");
+    backdrop.addColorStop(1, "#010508");
+  }
+
+  function draw(time = 0) {
+    if (!width || !height) return;
+    context.globalCompositeOperation = "source-over";
+    context.fillStyle = backdrop;
+    context.fillRect(0, 0, width, height);
+
+    const glow = context.createRadialGradient(
+      width * 0.5,
+      height * 0.31,
+      0,
+      width * 0.5,
+      height * 0.31,
+      Math.max(width, height) * 0.48
+    );
+    glow.addColorStop(0, "rgba(88, 174, 179, 0.16)");
+    glow.addColorStop(0.47, "rgba(31, 89, 101, 0.07)");
+    glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+    context.fillStyle = glow;
+    context.fillRect(0, 0, width, height);
+
+    context.globalCompositeOperation = "screen";
+    const phase = time * 0.00008;
+    for (let line = 0; line < 12; line += 1) {
+      const baseY = height * (0.17 + line * 0.055);
+      const amplitude = 12 + line * 1.9;
+      context.beginPath();
+      for (let x = -20; x <= width + 20; x += 18) {
+        const y =
+          baseY +
+          Math.sin(x * 0.0047 + phase * (1.2 + line * 0.06) + line) * amplitude +
+          Math.sin(x * 0.011 - phase * 0.7 + line * 1.7) * (amplitude * 0.38);
+        if (x === -20) context.moveTo(x, y);
+        else context.lineTo(x, y);
+      }
+      context.strokeStyle = `rgba(139, 223, 221, ${0.018 + (line % 3) * 0.012})`;
+      context.lineWidth = line % 4 === 0 ? 1.3 : 0.7;
+      context.stroke();
+    }
+
+    bubbles.forEach((bubble, index) => {
+      if (!reducedMotion) {
+        bubble.y -= bubble.speed * 16;
+        bubble.drift += 0.0026;
+        if (bubble.y < -0.04) {
+          bubble.y = 1.04;
+          bubble.x = Math.random();
+        }
+      }
+      const x = bubble.x * width + Math.sin(bubble.drift + index) * 9;
+      const y = bubble.y * height;
+      context.beginPath();
+      context.arc(x, y, bubble.radius, 0, Math.PI * 2);
+      context.fillStyle = "rgba(198, 239, 233, 0.22)";
+      context.fill();
+    });
+
+    if (!reducedMotion) requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", () => {
+    resize();
+    if (reducedMotion) draw(0);
+  });
+  resize();
+  draw(0);
+}
+
 function safeUpdateUrl(url) {
   try {
     history.replaceState({}, "", url);
@@ -1010,6 +1110,10 @@ function initHome() {
   const stage = document.getElementById("homeStage");
   const carousel = document.getElementById("homeCarousel");
   const activeCount = document.getElementById("activeCount");
+  const introVeil = document.getElementById("introVeil");
+  const introCard = document.getElementById("introCard");
+  const introMosaic = document.getElementById("introMosaic");
+  const introEnter = document.getElementById("introEnter");
 
   let activeIndex = 0;
   let hoveredIndex = -1;
@@ -1026,6 +1130,18 @@ function initHome() {
   let wheelLock = false;
   let idleTimer = 0;
   let idleDrift = 0;
+  let introProgress = 0;
+  let introTiltX = 0;
+  let introTiltY = 0;
+  let introActive = true;
+
+  introMosaic.innerHTML = Array.from(
+    { length: 15 },
+    (_, index) => {
+      const project = projects[index % projects.length];
+      return `<span class="intro-tile">${artFor(project, `intro${index}`)}</span>`;
+    }
+  ).join("");
 
   ringElement.innerHTML = projects
     .map(
@@ -1082,6 +1198,47 @@ function initHome() {
   function openProjectCard(id) {
     window.location.href = `./project.html?id=${encodeURIComponent(id)}`;
   }
+
+  function updateIntroTransform() {
+    introCard.style.transform = `
+      translate3d(0, ${-introProgress * 120}px, 0)
+      rotateX(${introProgress * 18 + introTiltX}deg)
+      rotateY(${introTiltY}deg)
+      rotateZ(${-3.5 + introTiltX * 0.35}deg)
+      scale(${1 + introProgress * 0.08})
+    `;
+  }
+
+  function enterPortfolio() {
+    if (!introActive) return;
+    introActive = false;
+    introProgress = 1;
+    updateIntroTransform();
+    introVeil.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("intro-active");
+    document.body.classList.add("is-entered");
+  }
+
+  introEnter.addEventListener("click", (event) => {
+    event.stopPropagation();
+    enterPortfolio();
+  });
+
+  introVeil.addEventListener("pointermove", (event) => {
+    if (!introActive || event.pointerType === "touch") return;
+    const rect = introCard.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    introTiltX = Math.max(-5, Math.min(5, -y * 7));
+    introTiltY = Math.max(-7, Math.min(7, x * 9));
+    updateIntroTransform();
+  });
+
+  introVeil.addEventListener("pointerleave", () => {
+    introTiltX = 0;
+    introTiltY = 0;
+    updateIntroTransform();
+  });
 
   function resetIdle() {
     idleDrift = 0;
@@ -1189,6 +1346,12 @@ function initHome() {
     "wheel",
     (event) => {
       event.preventDefault();
+      if (introActive) {
+        introProgress = Math.min(1, introProgress + Math.max(0, event.deltaY) * 0.0022);
+        updateIntroTransform();
+        if (introProgress >= 0.88) enterPortfolio();
+        return;
+      }
       if (wheelLock) return;
       if (Math.abs(event.deltaY) + Math.abs(event.deltaX) < 10) return;
       const direction = event.deltaY + event.deltaX > 0 ? 1 : -1;
@@ -1202,6 +1365,13 @@ function initHome() {
   );
 
   document.addEventListener("keydown", (event) => {
+    if (introActive) {
+      if (event.key === "Enter" || event.key === " " || event.key === "ArrowDown") {
+        event.preventDefault();
+        enterPortfolio();
+      }
+      return;
+    }
     if (event.key === "ArrowRight" || event.key === "ArrowDown") {
       event.preventDefault();
       setActive(activeIndex + 1);
@@ -1217,6 +1387,10 @@ function initHome() {
   });
 
   stage.addEventListener("click", (event) => {
+    if (introActive) {
+      if (!event.target.closest("#introEnter")) enterPortfolio();
+      return;
+    }
     if (event.target.closest("button, a")) return;
     createSparkBurst(event.clientX, event.clientY, "#efd9c6", 12);
   });
@@ -1630,6 +1804,7 @@ function initAboutPage() {
 if (currentPage === "home") {
   runLoader();
   enableCursor();
+  initOceanScene(document.getElementById("oceanCanvas"));
   initHome();
 }
 
