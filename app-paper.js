@@ -1357,9 +1357,9 @@ function initHome() {
     (event) => {
       event.preventDefault();
       if (introActive) {
-        introProgress = Math.min(1, introProgress + Math.max(0, event.deltaY) * 0.0022);
+        introProgress = Math.min(1, introProgress + Math.max(0, event.deltaY) * 0.0035);
         updateIntroTransform();
-        if (introProgress >= 0.88) enterPortfolio();
+        if (introProgress >= 0.55) enterPortfolio();
         return;
       }
       if (wheelLock) return;
