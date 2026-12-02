@@ -36,10 +36,7 @@
         <span>WANG YANYAN</span>
         <small>王妍妍 / DESIGNER</small>
       </a>
-      <div class="topbar__center">
-        <span class="live-dot"></span>
-        AVAILABLE FOR SELECT PROJECTS
-      </div>
+      <span aria-hidden="true"></span>
       <a
         class="topbar__action"
         id="profileOpen"
@@ -62,60 +59,16 @@
         aria-roledescription="carousel"
         aria-label="精选作品，共五件。使用左右方向键切换，回车查看。"
       >
-        <div class="orbit-system" aria-hidden="true">
-          <i class="orbit orbit--one"></i>
-          <i class="orbit orbit--two"></i>
-          <i class="orbit orbit--three"></i>
-          <span class="orbit-glint"></span>
-        </div>
         <div class="home-ring" id="projectRing"></div>
-      </div>
-
-      <p class="home-side-label home-side-label--left" aria-hidden="true">
-        BRAND / DIGITAL / ART DIRECTION
-      </p>
-      <p class="home-side-label home-side-label--right" aria-hidden="true">
-        SHANGHAI · CHINA · 2026
-      </p>
-
-      <div class="planet-gate" id="planetGate">
-        <button class="planet-gate__button" id="planetButton" aria-label="点击进入王妍妍的作品星球">
-          <span class="planet-halo" aria-hidden="true"></span>
-          <span class="planet" aria-hidden="true">
-            <i class="planet__land planet__land--one"></i>
-            <i class="planet__land planet__land--two"></i>
-            <i class="planet__land planet__land--three"></i>
-            <i class="planet__shine"></i>
-          </span>
-          <span class="planet-orbit" aria-hidden="true"><i></i></span>
-          <span class="planet-gate__label">
-            <b>CLICK TO ENTER</b>
-            <small>点击进入作品星球</small>
-          </span>
-        </button>
       </div>
     </main>
 
     <footer class="home-footer">
-      <div class="project-readout" aria-live="polite">
-        <span class="project-readout__index" id="activeNumber">01</span>
-        <span class="project-readout__line"></span>
-        <span class="project-readout__name" id="activeName">Mellow Matter</span>
-        <span class="project-readout__type" id="activeType">Brand Identity</span>
-      </div>
-
-      <div class="keyboard-hint">
-        <span class="key">←</span>
-        <span class="key">→</span>
-        <span>MOVE / SELECT</span>
-        <span class="key key--enter">ENTER</span>
-        <span>VIEW</span>
-      </div>
+      <a class="featured-label" href="#homeCarousel">FEATURED / INDEX <span>05</span></a>
 
       <div class="home-controls">
-        <button id="prevProject" aria-label="上一件作品">←</button>
-        <span><b id="activeCount">01</b> / 05</span>
-        <button id="nextProject" aria-label="下一件作品">→</button>
+        <span id="activeCount" hidden>01</span>
+        <a href="mailto:hello@yanyanwang.design">CONTACT <span>↗</span></a>
       </div>
     </footer>
 
