@@ -1009,12 +1009,7 @@ function initHome() {
   const ringElement = document.getElementById("projectRing");
   const stage = document.getElementById("homeStage");
   const carousel = document.getElementById("homeCarousel");
-  const activeNumber = document.getElementById("activeNumber");
   const activeCount = document.getElementById("activeCount");
-  const activeName = document.getElementById("activeName");
-  const activeType = document.getElementById("activeType");
-  const planetGate = document.getElementById("planetGate");
-  const planetButton = document.getElementById("planetButton");
 
   let activeIndex = 0;
   let hoveredIndex = -1;
@@ -1031,7 +1026,6 @@ function initHome() {
   let wheelLock = false;
   let idleTimer = 0;
   let idleDrift = 0;
-  let entered = false;
 
   ringElement.innerHTML = projects
     .map(
@@ -1062,10 +1056,7 @@ function initHome() {
 
   function updateReadout() {
     const project = projects[activeIndex];
-    activeNumber.textContent = String(activeIndex + 1).padStart(2, "0");
     activeCount.textContent = String(activeIndex + 1).padStart(2, "0");
-    activeName.textContent = project.title;
-    activeType.textContent = project.type.split(" · ")[0];
     carousel.setAttribute(
       "aria-label",
       `精选作品，共五件。当前为${project.cn}，${project.type}。使用左右方向键切换，回车查看。`
@@ -1096,7 +1087,7 @@ function initHome() {
     idleDrift = 0;
     clearTimeout(idleTimer);
     idleTimer = setTimeout(() => {
-      if (entered) idleDrift = 3;
+      idleDrift = 2.5;
     }, 9000);
   }
 
@@ -1115,14 +1106,12 @@ function initHome() {
       const shortestAngle = ((((angle + 180) % 360) + 360) % 360) - 180;
       const shortestRadians = (shortestAngle * Math.PI) / 180;
       const x = Math.sin(radians) * radius;
-      const z = Math.cos(radians) * radius * 0.78;
-      const y =
-        Math.sin(radians * 1.55) * (mobile ? 10 : 20) +
-        pointerY * (mobile ? 8 : 13);
+      const z = Math.cos(radians) * radius * 0.52;
+      const y = pointerY * (mobile ? 7 : 10);
       const facing = (Math.cos(radians) + 1) / 2;
       const hoverScale = hoveredIndex === index ? 0.018 : 0;
       const scale = 0.74 + facing * 0.26 + hoverScale;
-      const opacity = 0.28 + facing * 0.72;
+      const opacity = facing < 0.2 ? 0 : 0.28 + facing * 0.72;
       const rotateY = -shortestAngle * 0.64;
       const rotateX = Math.sin(shortestRadians) * 4 - pointerY * 2.2;
       const rotateZ = Math.cos(shortestRadians) * 2.6;
@@ -1200,7 +1189,7 @@ function initHome() {
     "wheel",
     (event) => {
       event.preventDefault();
-      if (wheelLock || !entered) return;
+      if (wheelLock) return;
       if (Math.abs(event.deltaY) + Math.abs(event.deltaX) < 10) return;
       const direction = event.deltaY + event.deltaX > 0 ? 1 : -1;
       setActive(activeIndex + direction);
@@ -1213,13 +1202,6 @@ function initHome() {
   );
 
   document.addEventListener("keydown", (event) => {
-    if (!entered) {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        planetButton.click();
-      }
-      return;
-    }
     if (event.key === "ArrowRight" || event.key === "ArrowDown") {
       event.preventDefault();
       setActive(activeIndex + 1);
@@ -1234,38 +1216,11 @@ function initHome() {
     }
   });
 
-  function enterPortfolio(event) {
-    if (entered) return;
-    entered = true;
-    const rect = planetButton.getBoundingClientRect();
-    createSparkBurst(
-      event?.clientX || rect.left + rect.width / 2,
-      event?.clientY || rect.top + rect.height / 2,
-      "#edaa94",
-      34
-    );
-    document.body.classList.add("is-entering");
-    setTimeout(
-      () => {
-        document.body.classList.remove("planet-mode", "is-entering");
-        document.body.classList.add("is-unlocked");
-        planetGate.setAttribute("aria-hidden", "true");
-        carousel.focus({ preventScroll: true });
-        resetIdle();
-      },
-      reducedMotion ? 20 : 920
-    );
-  }
-
-  planetButton.addEventListener("click", enterPortfolio);
-
   stage.addEventListener("click", (event) => {
     if (event.target.closest("button, a")) return;
     createSparkBurst(event.clientX, event.clientY, "#efd9c6", 12);
   });
 
-  document.getElementById("prevProject").addEventListener("click", () => setActive(activeIndex - 1));
-  document.getElementById("nextProject").addEventListener("click", () => setActive(activeIndex + 1));
   window.addEventListener("resize", layoutCards);
 
   setActive(0);
